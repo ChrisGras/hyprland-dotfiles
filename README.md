@@ -16,7 +16,9 @@ anderen Arch-Gerät genauso aussieht und sich genauso bedient.
 | `home/` | Eigene Skripte in `~/.local/bin` (Screenshot ins Clipboard, Wallpaper-Ordner-Sync) und deren systemd-User-Dienst |
 | `login/` | Login-Design für SDDM: Fuji (Auto) |
 | `grub/` | Minecraft-GRUB-Theme ([Lxtharia/minegrub-theme](https://github.com/Lxtharia/minegrub-theme), MIT) |
-| `packages.txt` | Pakete, die über ML4W hinaus gebraucht werden |
+| `packages.txt` | Pakete, die über ML4W hinaus gebraucht werden (Arch) |
+| `install-kali.sh`, `packages-kali.txt` | Variante für Kali Linux (apt) |
+| `lib/deploy.sh` | Gemeinsamer Teil beider Install-Skripte |
 
 ## Installation auf einem neuen Gerät
 
@@ -35,6 +37,28 @@ Das Skript:
 2. installiert die Zusatzpakete aus `packages.txt`,
 3. spielt die Dotfiles ein und verlinkt sie nach `~/.config` (alte Dateien landen in `~/.dotfiles-backup/<Datum>`),
 4. installiert die eigenen Skripte und Timer.
+
+### Auf Kali Linux
+
+```bash
+sudo apt install -y git
+git clone https://github.com/ChrisGras/hyprland-dotfiles.git ~/hyprland-dotfiles
+cd ~/hyprland-dotfiles
+./install-kali.sh
+```
+
+Der offizielle ML4W-Installer hält Kali für Ubuntu und bindet Ubuntu-PPAs ein,
+das beschädigt ein Debian-System. Darum nicht `install.sh` und nicht den
+ML4W-Installer nehmen. `install-kali.sh` installiert nur Pakete aus den
+Kali-Quellen (`packages-kali.txt`), baut matugen, awww, grimblast und swayosd
+selbst und holt Dock, Walker, Power-Menü und Settings-App von ML4W. Danach im
+Kali-Login (LightDM) die Sitzung **Hyprland** wählen.
+
+Noch nicht auf echtem Kali getestet. Login-Design und GRUB-Theme gibt es dort
+nicht (Kali behält LightDM). ML4W-Funktionen, die `pacman` voraussetzen
+(z. B. Updates über die Settings-App), gehen auf Kali nicht.
+
+### Optional auf Arch
 
 Optional danach:
 

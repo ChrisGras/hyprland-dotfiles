@@ -1,0 +1,114 @@
+# Pakete fuer Kali (apt). Alle Namen geprueft gegen den kali-rolling-Index (Stand 2026-12-03).
+# Entspricht ML4Ws Paketliste (allgemein + Ubuntu) plus packages.txt, auf Debian-Namen umgeschrieben.
+
+# Hyprland und Zubehoer
+hyprland
+hyprland-guiutils
+hyprlock
+hypridle
+hyprpicker
+hyprsunset
+hyprpolkitagent
+hyprshutdown
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+uwsm
+quickshell
+
+# Leiste, Starter, Benachrichtigungen, Terminal
+waybar
+rofi
+sway-notification-center
+wlogout
+kitty
+cliphist
+
+# Screenshots, Clipboard, Bilder
+grim
+slurp
+wl-clipboard
+xclip
+imagemagick
+libnotify-bin
+tesseract-ocr
+tesseract-ocr-eng
+
+# Netzwerk, Bluetooth, Audio, Energie
+network-manager
+network-manager-applet
+nm-connection-editor
+blueman
+bluez
+pavucontrol
+power-profiles-daemon
+brightnessctl
+ddcutil
+
+# Dateien, Laufwerke
+gvfs
+gvfs-backends
+udisks2
+udiskie
+tumbler
+inotify-tools
+xdg-user-dirs
+
+# Aussehen
+nwg-look
+nwg-displays
+qt6ct
+breeze-icon-theme
+gnome-themes-extra
+gnome-themes-extra-data
+fonts-font-awesome
+fonts-firacode
+
+# Quickshell-Module (Dock, Overview)
+qml6-module-qt5compat-graphicaleffects
+qml6-module-qt-labs-folderlistmodel
+qml6-module-qtquick-effects
+qml6-module-qtquick-shapes
+qml6-module-qtquick-controls
+qml6-module-qtquick-layouts
+
+# Werkzeuge
+git
+curl
+wget
+make
+jq
+gum
+rsync
+unzip
+tar
+vim
+zsh
+fzf
+eza
+figlet
+fastfetch
+htop
+btop
+vlc
+lua5.4
+libsecret-1-0
+pipx
+cargo
+pkg-config
+
+# Zum Selbstbauen (awww, grimblast, swayosd, ML4W-Settings)
+libgirepository-2.0-dev
+libcairo2-dev
+liblz4-dev
+libwayland-dev
+scdoc
+meson
+ninja-build
+sassc
+libgtk-4-dev
+libgtk4-layer-shell-dev
+libinput-dev
+libpulse-dev
+libudev-dev
+libevdev-dev
+libdbus-1-dev

@@ -26,7 +26,7 @@ for a in "$@"; do
 done
 
 [[ $(id -u) -ne 0 ]] || { echo "Nicht mit sudo starten, sondern als dein Benutzer: ./install.sh"; exit 1; }
-command -v pacman >/dev/null || { echo "Das ist kein Arch-System (pacman fehlt)."; exit 1; }
+command -v pacman >/dev/null || { echo "Das ist kein Arch-System (pacman fehlt). Auf Kali: ./install-kali.sh"; exit 1; }
 
 step() { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }
 
@@ -48,40 +48,10 @@ mapfile -t PKGS < <(sed -E 's/#.*//; s/[[:space:]]+//g; /^$/d' "$REPO/packages.t
 sudo pacman -S --needed --noconfirm "${PKGS[@]}"
 sudo systemctl enable --now bluetooth.service 2>/dev/null || true
 
-# ---------------------------------------------------------------- 3. Dotfiles
-step "3/6 Dotfiles einspielen (Sicherung: $BACKUP)"
-mkdir -p "$BACKUP"
-rsync -a "$DOT/" "$BACKUP/ml4w-dotfiles/"
-rsync -a "$REPO/dotfiles/" "$DOT/"
-# Pfade auf den aktuellen Benutzer umbiegen (das Repo stammt von /home/christian)
-if [[ $HOME != /home/christian ]]; then
-    grep -rIl '/home/christian' "$DOT" 2>/dev/null | xargs -r sed -i "s|/home/christian|$HOME|g"
-fi
-
-# Jeden Ordner/jede Datei aus dem Repo nach ~ bzw. ~/.config verlinken (wie ML4W es macht)
-link() {  # link QUELLE ZIEL
-    local src=$1 dst=$2
-    if [[ -L $dst && $(readlink -f "$dst") == "$(readlink -f "$src")" ]]; then return; fi
-    if [[ -e $dst || -L $dst ]]; then mv "$dst" "$BACKUP/"; fi
-    ln -s "$src" "$dst"
-    echo "   verlinkt: $dst"
-}
-mkdir -p "$HOME/.config"
-for f in "$DOT"/.config/*; do link "$f" "$HOME/.config/$(basename "$f")"; done
-for f in .bashrc .zshrc .gtkrc-2.0 .Xresources; do
-    [[ -e $DOT/$f ]] && link "$DOT/$f" "$HOME/$f"
-done
-
-# ---------------------------------------------------------------- 4. Eigene Skripte
-step "4/6 Eigene Skripte, Starter und Timer"
-install -Dm755 -t "$HOME/.local/bin" "$REPO"/home/.local/bin/*
-mkdir -p "$HOME/.config/systemd/user" "$HOME/Pictures/wallpaper"
-cp "$REPO"/home/.config/systemd/user/* "$HOME/.config/systemd/user/"
-# Desktop-Hintergrund: Fuji (liegt als default.jpg im ML4W-Wallpaper-Ordner)
-mkdir -p "$HOME/.cache/ml4w/hyprland-dotfiles"
-echo "$HOME/.config/ml4w/wallpapers/default.jpg" > "$HOME/.cache/ml4w/hyprland-dotfiles/current_wallpaper"
-systemctl --user daemon-reload
-systemctl --user enable --now sync-wallpapers.path || true
+# ---------------------------------------------------------------- 3+4. Dotfiles und Skripte
+source "$REPO/lib/deploy.sh"
+deploy_dotfiles
+deploy_home
 
 # ---------------------------------------------------------------- 5. Login (optional)
 step "5/6 Login-Bildschirm"
