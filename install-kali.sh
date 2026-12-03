@@ -73,11 +73,13 @@ step "3/7 ML4W-Bausteine (Dock, Walker, Power-Menue, Settings, Overview, Oh My P
 fetch() { curl -fsSL --retry 3 "$1"; }
 try oh-my-posh bash -c "$(fetch https://ohmyposh.dev/install.sh)" _ -d "$HOME/.local/bin"
 try ml4w-settings bash -c 'git clone -q --depth=1 https://github.com/mylinuxforwork/ml4w-dotfiles-settings.git "$1/settings" && make -C "$1/settings" install' _ "$TMP"
-for app in ml4w-quickshell-overview:install.sh ml4w-dock:install.sh ml4w-powermenu:install.sh ml4w-walker:install.sh; do
-    name=${app%%:*}
-    try "$name" bash -c "$(fetch "https://raw.githubusercontent.com/mylinuxforwork/$name/main/${app#*:}")"
+for name in ml4w-quickshell-overview ml4w-dock ml4w-powermenu; do
+    try "$name" bash -c "$(fetch "https://raw.githubusercontent.com/mylinuxforwork/$name/main/install.sh")"
 done
-command -v ml4w-walker >/dev/null && try walker-clipboard ml4w-walker add clipboard
+# Walkers Installer kennt nur Arch/Fedora/openSUSE/Ubuntu und bricht bei Kali mit
+# "Unsupported distribution" ab. Seine Pakete stehen in packages-kali.txt, darum --no-deps.
+try ml4w-walker bash -c "$(fetch https://raw.githubusercontent.com/mylinuxforwork/ml4w-walker/main/install.sh)" _ --no-deps
+command -v ml4w-walker >/dev/null && try walker-clipboard ml4w-walker add clipboard --no-deps
 try hypr-app-switcher bash -c "$(fetch https://raw.githubusercontent.com/anshifmonz/hypr-app-switcher/main/install.sh)"
 try pywalfox bash -c 'pipx install pywalfox || pipx upgrade pywalfox'
 

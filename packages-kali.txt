@@ -71,6 +71,12 @@ qml6-module-qtquick-shapes
 qml6-module-qtquick-controls
 qml6-module-qtquick-layouts
 
+# Walker (App-Starter) und seine Plugins, weil sein Installer Kali nicht erkennt
+libgtk-4-1
+libgtk4-layer-shell0
+libpoppler-glib8t64
+qalc
+
 # Werkzeuge
 git
 curl
