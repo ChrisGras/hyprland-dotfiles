@@ -1,0 +1,10 @@
+[Unit]
+Description=Pictures/wallpaper beobachten
+
+[Path]
+PathChanged=%h/Pictures/wallpaper
+PathModified=%h/Pictures/wallpaper
+Unit=sync-wallpapers.service
+
+[Install]
+WantedBy=default.target

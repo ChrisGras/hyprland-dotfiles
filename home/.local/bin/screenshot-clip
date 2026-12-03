@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Screenshot direkt ins Clipboard (PNG). Nutzung: screenshot-clip [area|full]
+mode="${1:-area}"
+if [[ "$mode" == "full" ]]; then
+    grim -t png - | wl-copy -t image/png
+else
+    hyprpicker -r -z & pid=$!
+    trap 'kill "$pid" 2>/dev/null' EXIT
+    sleep 0.1
+    region=$(slurp -b "#00000080" -c "#888888ff" -w 1) || exit 0
+    [[ -z "$region" ]] && exit 0
+    kill "$pid" 2>/dev/null; trap - EXIT
+    grim -g "$region" -t png - | wl-copy -t image/png
+fi
+notify-send -i camera-photo-symbolic "Screenshot" "Im Clipboard (Strg+V)" 2>/dev/null

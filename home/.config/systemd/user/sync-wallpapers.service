@@ -1,0 +1,6 @@
+[Unit]
+Description=Wallpaper nach ml4w kopieren
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sync-wallpapers.sh

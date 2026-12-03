@@ -1,0 +1,30 @@
+# Pakete, die ueber ML4W hinaus fuer dieses Setup gebraucht werden.
+# Eine Zeile pro Paket, alles nach # wird ignoriert.
+
+# Eigene Skripte (Screenshot, Wallpaper-Wahl)
+grim
+slurp
+wl-clipboard
+hyprpicker
+imagemagick
+libnotify
+rofi
+
+# Lautstaerke-/Helligkeits-Anzeige (custom.lua startet swayosd-server)
+swayosd
+
+# Bluetooth-Symbol in der Waybar
+blueman
+bluez
+bluez-utils
+
+# Login-Bildschirm mit virtueller Tastatur
+sddm
+qt6-virtualkeyboard
+
+# Sonstiges aus dem Laptop-Setup
+power-profiles-daemon
+hyprsunset
+hyprpolkitagent
+nwg-displays
+uwsm

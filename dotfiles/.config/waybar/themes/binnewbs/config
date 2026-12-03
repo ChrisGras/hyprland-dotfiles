@@ -1,0 +1,32 @@
+{
+    // Theme binnewbs: Kapseln-Leiste nach binnewbs/arch-hyprland, an ML4W angepasst
+    "layer": "top",
+    "position": "top",
+    "exclusive": true,
+    "passthrough": false,
+    "fixed-center": true,
+    "spacing": 3,
+    "margin-top": 10,
+    "margin-bottom": -7,
+    "margin-left": 16,
+    "margin-right": 16,
+    "include": [
+        "~/.config/waybar/themes/binnewbs/modules.json"
+    ],
+    "modules-left": [
+        "clock",
+        "tray"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "custom/updates",
+        "custom/swaync",
+        "network",
+        "bluetooth",
+        "pulseaudio",
+        "battery",
+        "custom/exit"
+    ]
+}
